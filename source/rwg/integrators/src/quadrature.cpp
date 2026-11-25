@@ -1,3 +1,25 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   SrcQuadrature computes the new moments by Gauss quadrature on the source triangle: the kernel's
+//   compute_grad() (and compute_hess()) at the quadrature points is weighted by x', y', x'^2, x'y',
+//   y'^2 (and 1, x', y' for the Hessian). When this SrcQuadrature is the remainder integrator inside
+//   SrcSingularity, its kernel is the singularity-subtracted kernel, so these are the smooth remainders
+//   that complement the closed-form singular parts.
+//
+// ADDED / CHANGED LINES
+//   L54-L56      changed  signature extended with optional argument(s): shape_grad_terms,
+//                         shape_hess_terms  [replaces original L32]
+//   L104-L143    added    quadrature of the new moments: rs_grad_g, rsrs_grad_g (kernel
+//                         compute_grad) and hess_g, rs_hess_g (kernel compute_hess)
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

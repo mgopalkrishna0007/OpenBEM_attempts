@@ -1,3 +1,23 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   SrcSingularity: optional shape flags in integrate(), and the declaration of the new protected
+//   function integrate_singular_shape(), which computes the singular part of the new grad G moments
+//   in closed form (see singularity.cpp).
+//
+// ADDED / CHANGED LINES
+//   L114-L115    added    documentation of new argument(s) shape_grad_terms, shape_hess_terms
+//   L146-L148    changed  signature extended with optional argument(s): shape_grad_terms,
+//                         shape_hess_terms  [replaces original L124]
+//   L172-L201    added    declaration(s) with documentation: integrate_singular_shape()
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

@@ -1,3 +1,29 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   OBSERVATION-TRIANGLE MOMENTS OF grad G.
+//   New member ObsResult::grad_g_shape (3 x 60): entry (c, 6a + b) is
+//       int_obs m_a(r) int_src n_b(r') d_c G dS' dS,
+//   with observation monomials m = (1, x, y, z, x^2, xy, xz, y^2, yz, z^2) and source monomials
+//   n = (1, x', y', x'^2, x'y', y'^2), in the source triangle's local frame. Together with the
+//   existing rs_g (bilinear moments of G) this contains every integral the derivative of the L
+//   operator needs. ObsIntegratorBase::integrate() gets the optional flag shape_terms (default
+//   false). The member is an empty dynamic matrix unless requested, so it costs nothing otherwise.
+//
+// ADDED / CHANGED LINES
+//   L71-L84      added    member ObsResult::grad_g_shape (3 x 60 moments of grad G) with
+//                         documentation
+//   L104-L105    added    documentation of new argument(s) shape_terms
+//   L140-L141    changed  signature extended with optional argument(s): shape_terms  [replaces
+//                         original L98]
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

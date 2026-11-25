@@ -1,3 +1,21 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   Implements RwgPlaneWave::compute_shape():
+//       db_n/dr_m = int [ E (grad lambda_m . f_n) - jk d (f_n . E) lambda_m ] dS,
+//   with the same quadrature as compute(). Also adds <external/Eigen/Dense> (for cross()).
+//
+// ADDED / CHANGED LINES
+//   L38-L39      added    <external/Eigen/Dense>
+//   L64-L112     added    implementation of RwgPlaneWave::compute_shape()
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

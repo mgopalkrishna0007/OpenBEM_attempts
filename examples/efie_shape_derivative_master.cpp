@@ -1,3 +1,18 @@
+// ===============================================================================================
+// NEW FILE ON BRANCH develop_gopal (does not exist in the original OpenBEM, commit e0f667c)
+// All lines of this file are new.
+//
+// DESCRIPTION
+//   Single-file, standalone verification of the analytical TEFIE shape derivatives (standard C++
+//   only: no Eigen, no JSON, no OpenBEM headers, not part of the CMake build). It ports the OpenBEM
+//   code involved, including the changes of this branch; every section inside is tagged
+//   [ORIGINAL], [CHANGED] or [NEW], and the file header below lists every repository change.
+//   It reproduces the library's analytical derivatives digit for digit.
+//   Build and run from the examples directory:
+//     g++ -O3 -march=native -fopenmp -std=c++17 efie_shape_derivative_master.cpp -o efie_shape_derivative_master
+//     ./efie_shape_derivative_master [--elements-only] [mesh.msh]
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

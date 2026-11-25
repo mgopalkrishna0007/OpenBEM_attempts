@@ -1,3 +1,23 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   VectorHypersingularProj (the E-field projector of Tefie::j_projector) gets compute_shape() and a
+//   new member src_integrator_, initialised in the constructor from the same integrator type as the
+//   two existing sub-projectors.
+//
+// ADDED / CHANGED LINES
+//   L240-L241    changed  constructor now also initialises the new member src_integrator_
+//                         [replaces original L220]
+//   L279-L303    added    declaration(s) with documentation: compute_shape()
+//   L308         added    member src_integrator_ (std::shared_ptr<SrcIntegratorBase>)
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

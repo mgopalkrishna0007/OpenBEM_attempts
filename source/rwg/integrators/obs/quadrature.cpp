@@ -1,3 +1,30 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   ObsQuadrature::integrate(): when shape_terms is requested, the source integrator is also asked for
+//   grad G and its moments (shape_grad_terms), and the new compute_grad_g_shape_terms() fills
+//   ObsResult::grad_g_shape by multiplying them with the weighted observation monomials, in the same
+//   way compute_grad_g_terms() builds grad_g.
+//
+// ADDED / CHANGED LINES
+//   L64-L65      changed  signature extended with optional argument(s): shape_terms  [replaces
+//                         original L37]
+//   L78          changed  src_grad_g_terms is now also true when shape_terms is requested
+//                         [replaces original L50]
+//   L81          changed  source integrator now called with shape_grad_terms = shape_terms
+//                         [replaces original L53]
+//   L98-L100     added    fills obs_result.grad_g_shape when shape_terms is requested
+//                removed  orig L199: closing brace of the namespace moved below the new code (no
+//                         functional change)
+//   L231-L274    added    implementation of ObsQuadrature::compute_grad_g_shape_terms()
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

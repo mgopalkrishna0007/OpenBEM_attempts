@@ -1,3 +1,51 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   ANALYTICAL SHAPE DERIVATIVE OF THE L OPERATOR (VectorHypersingularOp).
+//   For the deformation F_s(r) = r + s tau lambda_m(r) (paper eq. 14), with f = RWG functions and
+//   T = I1 - I2/k^2 (I1 = int int f_m.f_n G, I2 = int int div f_m div f_n G):
+//     (A) Jacobian term of eq. (26): [(grad lambda(x).f_m)(tau.f_n) + (f_m.tau)(grad lambda(y).f_n)] G
+//         -> bilinear moments of G, taken from the existing ObsResult::rs_g.
+//     (B) kernel term of eq. (26):   (f_m.f_n) grad G.tau (lambda(x) - lambda(y))
+//         -> new ObsResult::grad_g_shape.
+//     (C) eq. (24):                  (div f_m)(div f_n) grad G.tau (lambda(x) - lambda(y))
+//         -> new ObsResult::grad_g_shape.
+//     dT = dI1 - dI2/k^2 = (A) + (B) - (C)/k^2.
+//   compute() transforms to the source triangle's local frame (as VectorHypersingularOp does),
+//   integrates with rs_g + shape terms, calls assemble(), and rotates the vertex gradients back to
+//   the global frame. The anonymous-namespace helpers represent the polynomial weights and contract
+//   them with the moments. Also adds <external/Eigen/Dense> (for cross()).
+//
+// ADDED / CHANGED LINES
+//   L68-L69      added    <external/Eigen/Dense>
+//   L80-L152     added    anonymous-namespace helpers: PolyObs, PolySrc, lin_obs, lin_src, mul_obs,
+//                         mul_src, int_g, barycentric
+//                removed  orig L309: closing brace of the namespace moved below the new code (no
+//                         functional change)
+//   L433-L600    added    implementation of VectorHypersingularShapeOp::compute(),
+//                         VectorHypersingularShapeOp::assemble()
+//
+// WHERE TO FIND THE KEY PARTS
+//   L433        VectorHypersingularShapeOp::compute() starts
+//   L458        VectorHypersingularShapeOp::assemble() starts
+//   L474        rs_g unpacked into the 4 x 3 moment table used by term (A)
+//   L484        grad_g_shape unpacked into the 10 x 6 tables used by (B) and (C)
+//   L534        moved vertex on the OBSERVATION triangle: term (A)
+//   L537        moved vertex on the OBSERVATION triangle: term (B)
+//   L541        moved vertex on the OBSERVATION triangle: term (C)
+//   L580        moved vertex on the SOURCE triangle: term (A)
+//   L583        moved vertex on the SOURCE triangle: term (B)
+//   L587        moved vertex on the SOURCE triangle: term (C)
+//   L545        dT = dI1 - dI2/k^2 written into the output
+//   L590        dT = dI1 - dI2/k^2 written into the output
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

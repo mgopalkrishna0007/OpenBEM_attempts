@@ -1,3 +1,39 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   SOURCE-TRIANGLE MOMENTS OF grad G (the core data structure of the shape derivative).
+//
+//   The derivative of the L operator (Kataja & Toivanen 2013, eqs. 24 and 26) contains the kernel
+//   term  grad G(x - y) . tau (lambda(x) - lambda(y))  multiplied by f_m(x) . f_n(y) or by
+//   div f_m div f_n. On the source triangle this needs grad G weighted by polynomials in the source
+//   point y = (x', y') up to degree two. The original SrcResult only stored int G, int x' G, int y' G
+//   and the unweighted int grad G (the commented-out line `xs_grad_g, ys_grad_g` showed this was
+//   planned). New members:
+//       rs_grad_g   : int x' grad G (rows 0-2), int y' grad G (rows 3-5)
+//       rsrs_grad_g : int x'^2 grad G, int x'y' grad G, int y'^2 grad G (rows 0-8)
+//       hess_g      : int grad grad G                (only for field-projection derivatives)
+//       rs_hess_g   : int x' grad grad G, int y' grad grad G
+//   resize() sizes and zeroes them. SrcIntegratorBase::integrate() gets two optional arguments,
+//   shape_grad_terms and shape_hess_terms (default false), so all existing calls are unchanged.
+//
+// ADDED / CHANGED LINES
+//   L77-L95      changed  new SrcResult members rs_grad_g, rsrs_grad_g, hess_g, rs_hess_g (replaces
+//                         the commented-out original line "// EigMatNX<Complex, 3> xs_grad_g,
+//                         ys_grad_g;")  [replaces original L41]
+//   L98-L99      added    resize() also sizes the new members
+//   L101-L102    added    resize() also zeroes the new members
+//   L122-L123    added    documentation of new argument(s) shape_grad_terms, shape_hess_terms
+//   L148-L161    added    documentation of the new shape-derivative terms
+//   L168-L170    changed  signature extended with optional argument(s): shape_grad_terms,
+//                         shape_hess_terms  [replaces original L94]
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

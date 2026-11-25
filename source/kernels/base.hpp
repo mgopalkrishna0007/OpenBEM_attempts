@@ -1,3 +1,23 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   Adds an optional Hessian to the scalar kernel interface. ScalarKernelBase gets a new virtual
+//   function compute_hess() returning the unique components (xx, xy, xz, yy, yz, zz) of grad grad G.
+//   Its default implementation throws, so existing kernels do not have to implement it. The Hessian is
+//   only needed for shape derivatives of field projections (far fields, RCS); it is not used by the
+//   TEFIE L operator or its derivative.
+//
+// ADDED / CHANGED LINES
+//   L42          added    <stdexcept>
+//   L98-L115     added    virtual compute_hess() with documentation (default implementation throws)
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

@@ -1,3 +1,23 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   ExcitationAssembler::assemble_shape_derivative() and shape_sensitivity(): the excitation
+//   counterparts of the OperatorAssembler functions, using ExcitationBase::compute_shape().
+//
+// ADDED / CHANGED LINES
+//   L40-L41      added    <stdexcept>
+//                removed  orig L90: closing brace of the namespace moved below the new code (no
+//                         functional change)
+//   L113-L197    added    ExcitationAssembler::assemble_shape_derivative() and
+//                         ExcitationAssembler::shape_sensitivity()
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

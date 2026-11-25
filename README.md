@@ -1,3 +1,19 @@
+<!--
+    CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+    Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+    Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+    Line numbers refer to THIS file, including this header. "added" = new lines;
+    "changed" = new lines that replace the original line(s) given in brackets;
+    "removed" = original line no longer at that place. All other lines are original.
+
+    DESCRIPTION
+      Adds one bullet to "Features currently available" for the analytical TEFIE shape derivatives.
+
+    ADDED / CHANGED LINES
+      L77-L80      added    added: - Analytical shape derivatives of the TEFIE system matrix, plane
+                            wave
+-->
+
 # OpenBEM
 
 OpenBEM is an open-source framework for electromagnetic simulation

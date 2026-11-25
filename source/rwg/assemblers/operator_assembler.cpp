@@ -1,3 +1,26 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   OperatorAssembler::assemble_shape_derivative(): loops over the element pairs like assemble(),
+//   contracts each 9 x 18 shape block with the vertex velocities, and adds the result into the matrix
+//   like fill_matrix() -> d(operator)/ds for the given velocity field (e.g. radial for the radius).
+//   OperatorAssembler::shape_sensitivity(): contracts each block with y_m x_n instead and accumulates
+//   y^T (dA/dr_v) x for every vertex, without forming any matrix (the adjoint term).
+//
+// ADDED / CHANGED LINES
+//   L43-L44      added    <stdexcept>
+//                removed  orig L143: closing brace of the namespace moved below the new code (no
+//                         functional change)
+//   L169-L286    added    OperatorAssembler::assemble_shape_derivative() and
+//                         OperatorAssembler::shape_sensitivity()
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

@@ -1,3 +1,24 @@
+// ===============================================================================================
+// NEW FILE ON BRANCH develop_gopal (does not exist in the original OpenBEM, commit e0f667c)
+// All lines of this file are new.
+//
+// DESCRIPTION
+//   Example 4, in the style of example 1: adjoint shape sensitivity of the monostatic (backscatter)
+//   radar cross-section of the PEC sphere of example 1 (msh/sphere.msh, 250 MHz), using the new
+//   analytical TEFIE shape derivatives through the new Tefie API:
+//     - forward solve with Tefie::j_matrix / exc_matrix / j_projector (original OpenBEM);
+//     - adjoint solve Z^T mu = 8 pi d^2 P^T conj(e) with the new EigenMatrix::mat_solve_transpose;
+//     - vertex sensitivities with j_matrix_shape_sensitivity, exc_matrix_shape_sensitivity and
+//       j_projector_shape_sensitivity (one pass each, all vertices at once);
+//     - d(RCS)/d(radius) by the adjoint method, checked against the direct method
+//       (j_matrix_/exc_matrix_/j_projector_shape_derivative) and central finite differences of the
+//       complete solve;
+//     - bistatic RCS sensitivity on an arc, and a 5 % radius change compared with the linear
+//       prediction.
+//   Writes msh/ex04_rcs_sensitivity.pos, msh/ex04_jsurf_initial.pos, msh/ex04_jsurf_deformed.pos.
+//   Built by the `ex04` target added to CMakeLists.txt.
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

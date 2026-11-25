@@ -1,3 +1,55 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   SINGULARITY HANDLING OF THE NEW grad G MOMENTS.
+//
+//   integrate(): as before, result = analytical singular part + quadrature of the subtracted kernel.
+//   When shape_grad_terms is requested, the remainder quadrature (src_quad_) also returns the new
+//   moments, and integrate_singular_shape() adds their singular parts. Hessian terms throw here
+//   (they are only supported for observation points away from the source triangle).
+//
+//   integrate_singular_shape() subtracts the same singular kernel as the original code for grad_g,
+//       G_sing = (1/R - k^2 R/2) / (4 pi),
+//   so that it matches SingularitySubtractedHGF / SingularitySubtractedTaylorHGF used for the
+//   remainder. With the observation point r = rho + z z_hat (source local frame) and p = r' - rho,
+//   every weight is written as w = w0 + w1.p + p^T W2 p, and the needed integrals
+//       int w p/R^3,  z int w/R^3   (from grad(1/R))   and   int w p/R,  z int w/R   (from grad R)
+//   are reduced to line integrals over the three edges with the surface divergence theorem, using
+//   grad'R = p/R and grad'(1/R) = -p/R^3. The edge integrals int dl/R, int l/R, int l^2/R, int R,
+//   int l R, int l^2 R, int R^3 are closed form. The edge geometry (outward normal u_hat, t0, the
+//   end-point projections, the log and atan2 terms) is the same as in the original
+//   integrate_singular(). For coincident triangles individual terms are principal-value integrals;
+//   in the derivative they only appear in combinations multiplied by (lambda(x) - lambda(y)), which
+//   are absolutely integrable. Verified against brute-force quadrature (agreement at the same level
+//   as the original int grad G).
+//
+// ADDED / CHANGED LINES
+//   L72-L74      added    <cmath>, <stdexcept>
+//   L89-L91      changed  signature extended with optional argument(s): shape_grad_terms,
+//                         shape_hess_terms  [replaces original L34]
+//   L94-L99      added    throws std::runtime_error if Hessian shape terms are requested
+//   L101-L103    changed  remainder quadrature src_quad_.integrate() now also computes the shape
+//                         moments  [replaces original L38]
+//   L110-L116    added    adds the closed-form singular part (integrate_singular_shape) to the
+//                         remainder moments
+//                removed  orig L178: closing brace of the namespace moved below the new code (no
+//                         functional change)
+//   L251-L414    added    SrcSingularity::integrate_singular_shape(): closed-form singular parts of
+//                         the grad G moments
+//
+// WHERE TO FIND THE KEY PARTS
+//   L310        edge loop: line integrals int dl/R ... int R^3
+//   L343        area integrals from the divergence theorem
+//   L353        third moments int p p p /R and int p p p /R^3
+//   L367        weighted integrals for w = w0 + w1.p + p^T W2 p
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

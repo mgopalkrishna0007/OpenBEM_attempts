@@ -1,3 +1,22 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   Adds MatrixBase::mat_solve_transpose(x, b), which solves M^T X = B with the factors computed by
+//   factorize(). The default implementation throws, like the other optional MatrixBase functions.
+//   Needed for the adjoint problem Z^T mu = rhs, which then reuses the LU factors of the forward
+//   solve. Not needed for the derivative of the L operator itself.
+//
+// ADDED / CHANGED LINES
+//   L381-L392    added    virtual mat_solve_transpose() with documentation (default implementation
+//                         throws)
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

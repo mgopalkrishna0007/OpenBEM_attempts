@@ -1,3 +1,20 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   Declares HGF::compute_hess(), the Hessian of G = exp(-jkR)/(4 pi R) with respect to the
+//   observation point. Only the plain HGF kernel implements it; the singularity-subtracted kernels do
+//   not (Hessian moments are only requested for observation points away from the source triangle).
+//
+// ADDED / CHANGED LINES
+//   L100-L120    added    declaration(s) with documentation: compute_hess()
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

@@ -1,3 +1,20 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   ObsStrategic::integrate() signature: optional shape_terms flag, plus its documentation.
+//
+// ADDED / CHANGED LINES
+//   L173         added    documentation of new argument(s) shape_terms
+//   L208-L209    changed  signature extended with optional argument(s): shape_terms  [replaces
+//                         original L190]
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

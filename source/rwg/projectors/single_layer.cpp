@@ -1,3 +1,24 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   Implements VectorHypersingularProj::compute_shape():
+//       d P/d r_m = int [ tau (grad lambda_m . f_n) G - f_n lambda_m grad G.tau ]
+//                   - (div f_n / k^2) int lambda_m grad grad G . tau,
+//   using the new grad G and Hessian moments. Observation points must be away from the surface
+//   (far field / RCS), because the Hessian is not singularity-subtracted.
+//
+// ADDED / CHANGED LINES
+//                removed  orig L123: closing brace of the namespace moved below the new code (no
+//                         functional change)
+//   L145-L259    added    implementation of VectorHypersingularProj::compute_shape()
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

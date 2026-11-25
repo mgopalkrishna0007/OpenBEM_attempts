@@ -1,3 +1,21 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   Implements HGF::compute_hess():
+//       grad grad G = e^{-jkR}/(4 pi) [ (3 + 3jkR - k^2 R^2)/R^5 R R^T - (1 + jkR)/R^3 I ],
+//   with R = r_obs - r_src. Used by SrcQuadrature when Hessian shape terms are requested (shape
+//   derivative of the field projector).
+//
+// ADDED / CHANGED LINES
+//   L79-L109     added    implementation of HGF::compute_hess()
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

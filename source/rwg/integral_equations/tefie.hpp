@@ -1,3 +1,29 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   User-facing API on Tefie, mirroring j_matrix(), exc_matrix() and j_projector():
+//     j_matrix_shape_derivative()   d(L)/ds = -j omega mu dT/ds for a vertex velocity field
+//     j_matrix_shape_sensitivity()  y^T (dL/dr_v) x for every vertex (adjoint term)
+//     exc_matrix_shape_derivative(), exc_matrix_shape_sensitivity()
+//     j_projector_shape_derivative(), j_projector_shape_sensitivity()
+//   Also adds the member op_T_shape_ (VectorHypersingularShapeOp), the protected helpers
+//   observation_elems() and column_vector(), and the includes <vector>, <algorithm>.
+//   Existing functions are unchanged.
+//
+// ADDED / CHANGED LINES
+//   L47-L49      added    <vector>, <algorithm>
+//   L258-L436    added    public methods j_matrix_/exc_matrix_/j_projector_shape_derivative() and
+//                         the matching *_shape_sensitivity()
+//   L439-L468    added    protected helpers observation_elems() and column_vector()
+//   L472-L473    added    member op_T_shape_ (VectorHypersingularShapeOp)
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.

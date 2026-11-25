@@ -1,3 +1,29 @@
+// ===============================================================================================
+// CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
+// Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
+// Bound. Elem. 37, 2013), incl. grad G moments with singularity subtraction.
+// Line numbers refer to THIS file, including this header. "added" = new lines;
+// "changed" = new lines that replace the original line(s) given in brackets;
+// "removed" = original line no longer at that place. All other lines are original.
+//
+// DESCRIPTION
+//   SrcStrategic::integrate() forwards the shape-derivative flags to whichever integrator it selects
+//   (line integration, singularity subtraction, or plain quadrature). The selection logic itself is
+//   unchanged.
+//
+// ADDED / CHANGED LINES
+//   L59-L61      changed  signature extended with optional argument(s): shape_grad_terms,
+//                         shape_hess_terms  [replaces original L33]
+//   L88-L90      changed  call to src_line_.integrate() now forwards the shape-derivative flag(s)
+//                         [replaces original L60]
+//   L93-L95      changed  call to src_sthgf_.integrate() now forwards the shape-derivative flag(s)
+//                         [replaces original L63]
+//   L98-L100     changed  call to src_shgf_.integrate() now forwards the shape-derivative flag(s)
+//                         [replaces original L66]
+//   L103-L105    changed  call to src_hgf_.integrate() now forwards the shape-derivative flag(s)
+//                         [replaces original L69]
+// ===============================================================================================
+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
