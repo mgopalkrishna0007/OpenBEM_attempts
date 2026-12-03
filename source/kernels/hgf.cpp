@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 18 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -13,9 +14,10 @@
 //   derivative of the field projector).
 //
 // ADDED / CHANGED LINES
-//   L79-L109     added    implementation of HGF::compute_hess()
+//   L82-L112     added    implementation of HGF::compute_hess()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -76,6 +78,7 @@ EigMatNX<Complex, 3> HGF::compute_grad(
 }
 
 
+// +=== CLAUDE ADDED (begin): 31 lines, not in main @ e0f667c =====================================+
 EigMatNX<Complex, 6> HGF::compute_hess(
     ConstEigRef<EigColVecN<Float, 3>> r_obs,
     ConstEigRef<EigMatNX<Float, 3>> r_src,
@@ -107,6 +110,7 @@ EigMatNX<Complex, 6> HGF::compute_hess(
 }
 
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 EigRowVec<Complex> SingularitySubtractedHGF::compute(
     ConstEigRef<EigColVecN<Float, 3>> r_obs,
     ConstEigRef<EigMatNX<Float, 3>> r_src,

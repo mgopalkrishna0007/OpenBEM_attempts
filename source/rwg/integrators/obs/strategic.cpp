@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 26 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,18 +13,19 @@
 //   integration strategy as the operator itself.
 //
 // ADDED / CHANGED LINES
-//   L62-L63      changed  signature extended with optional argument(s): shape_terms  [replaces
+//   L67-L68      changed  signature extended with optional argument(s): shape_terms  [replaces
 //                         original L36]
-//   L93          changed  call to line_.integrate() now forwards shape_terms  [replaces original
+//   L102         changed  call to line_.integrate() now forwards shape_terms  [replaces original
 //                         L66]
-//   L97-L99      changed  call to sthgf_.integrate() now forwards the shape-derivative flag(s)
+//   L110-L112    changed  call to sthgf_.integrate() now forwards the shape-derivative flag(s)
 //                         [replaces original L70]
-//   L102-L104    changed  call to shgf_.integrate() now forwards the shape-derivative flag(s)
+//   L119-L121    changed  call to shgf_.integrate() now forwards the shape-derivative flag(s)
 //                         [replaces original L73]
-//   L107-L109    changed  call to hgf_.integrate() now forwards the shape-derivative flag(s)
+//   L128-L130    changed  call to hgf_.integrate() now forwards the shape-derivative flag(s)
 //                         [replaces original L76]
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -59,8 +61,12 @@ ObsResult ObsStrategic::integrate(
     const bool g_term,
     const bool rs_g_terms,
     const bool grad_g_terms,
+    // +=== CLAUDE CHANGED (begin): 2 lines below replace main @ e0f667c line 36: =================+
+    // |   original L36: const bool rot_grad_g_terms
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
     const bool rot_grad_g_terms,
     const bool shape_terms
+    // +=== CLAUDE CHANGED (end) ==================================================================+
     )
 {
 
@@ -90,23 +96,39 @@ ObsResult ObsStrategic::integrate(
 
     if (line_integration)
         return line_.integrate(
+            // +=== CLAUDE CHANGED (begin): 1 line below replaces main @ e0f667c line 66: ==========+
+            // |   original L66: k, obs_tri, src_tri, g_term, rs_g_terms, grad_g_terms, rot_grad_g_terms
+            // +--- CLAUDE CHANGED: new code follows ----------------------------------------------+
             k, obs_tri, src_tri, g_term, rs_g_terms, grad_g_terms, rot_grad_g_terms, shape_terms
+            // +=== CLAUDE CHANGED (end) ==========================================================+
             );
 
     else if (singularity_subtraction)
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 70: =============+
+        // |   original L70: return sthgf_.integrate(k, obs_tri, src_tri, g_term, rs_g_terms, grad_g_terms, rot_grad_g_terms);
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         return sthgf_.integrate(
             k, obs_tri, src_tri, g_term, rs_g_terms, grad_g_terms, rot_grad_g_terms, shape_terms
             );
+        // +=== CLAUDE CHANGED (end) ==============================================================+
 
     else if (singularity_separation)
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 73: =============+
+        // |   original L73: return shgf_.integrate(k, obs_tri, src_tri, g_term, rs_g_terms, grad_g_terms, rot_grad_g_terms);
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         return shgf_.integrate(
             k, obs_tri, src_tri, g_term, rs_g_terms, grad_g_terms, rot_grad_g_terms, shape_terms
             );
+        // +=== CLAUDE CHANGED (end) ==============================================================+
 
     else
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 76: =============+
+        // |   original L76: return hgf_.integrate(k, obs_tri, src_tri, g_term, rs_g_terms, grad_g_terms, rot_grad_g_terms);
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         return hgf_.integrate(
             k, obs_tri, src_tri, g_term, rs_g_terms, grad_g_terms, rot_grad_g_terms, shape_terms
             );
+        // +=== CLAUDE CHANGED (end) ==============================================================+
 
 };
 

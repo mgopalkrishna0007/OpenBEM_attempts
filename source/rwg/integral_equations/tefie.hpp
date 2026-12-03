@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 26 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -17,13 +18,14 @@
 //   Existing functions are unchanged.
 //
 // ADDED / CHANGED LINES
-//   L47-L49      added    <vector>, <algorithm>
-//   L258-L436    added    public methods j_matrix_/exc_matrix_/j_projector_shape_derivative() and
+//   L50-L52      added    <vector>, <algorithm>
+//   L263-L441    added    public methods j_matrix_/exc_matrix_/j_projector_shape_derivative() and
 //                         the matching *_shape_sensitivity()
-//   L439-L468    added    protected helpers observation_elems() and column_vector()
-//   L472-L473    added    member op_T_shape_ (VectorHypersingularShapeOp)
+//   L446-L475    added    protected helpers observation_elems() and column_vector()
+//   L481-L482    added    member op_T_shape_ (VectorHypersingularShapeOp)
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -44,9 +46,11 @@
 #ifndef BEM_RWG_INTEQ_TEFIE_H
 #define BEM_RWG_INTEQ_TEFIE_H
 
+// +=== CLAUDE ADDED (begin): 3 lines, not in main @ e0f667c ======================================+
 #include <vector>
 #include <algorithm>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "constants.hpp"
 #include "materials.hpp"
@@ -255,6 +259,7 @@ public:
     };
 
 
+    // +=== CLAUDE ADDED (begin): 179 lines, not in main @ e0f667c ================================+
     /** @name Shape derivatives. */
     /**@{*/
 
@@ -434,8 +439,10 @@ public:
     /**@}*/
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
 protected:
 
+    // +=== CLAUDE ADDED (begin): 30 lines, not in main @ e0f667c =================================+
     /**
     * @brief Returns the observation elements associated with the stored element pairs.
     * @return Sorted, unique observation element indices.
@@ -466,11 +473,14 @@ protected:
     };
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     VectorHypersingularOp op_T_;
     VectorDoubleLayerPvOp op_K_;
 
+    // +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ==================================+
     VectorHypersingularShapeOp op_T_shape_;
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     VectorHypersingularProj proj_T_;
     VectorDoubleLayerProj proj_K_;
 

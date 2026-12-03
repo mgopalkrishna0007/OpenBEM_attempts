@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 15 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -10,9 +11,10 @@
 //   Declares RwgPlaneWave::compute_shape() with its formula.
 //
 // ADDED / CHANGED LINES
-//   L176-L193    added    declaration of RwgPlaneWave::compute_shape() with documentation
+//   L179-L196    added    declaration of RwgPlaneWave::compute_shape() with documentation
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -173,6 +175,7 @@ public:
     */
     EigMat<Complex> compute(const Complex k, const Triangle<3>& obs_tri) override;
 
+    // +=== CLAUDE ADDED (begin): 18 lines, not in main @ e0f667c =================================+
 
     /**
     * @brief Computes the shape derivatives of the RWG-tested plane wave excitation.
@@ -191,6 +194,7 @@ public:
     */
     EigMat<Complex> compute_shape(const Complex k, const Triangle<3>& obs_tri) override;
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
 };
 
 

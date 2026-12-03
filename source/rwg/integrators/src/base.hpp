@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 36 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -23,17 +24,18 @@
 //   shape_grad_terms and shape_hess_terms (default false), so all existing calls are unchanged.
 //
 // ADDED / CHANGED LINES
-//   L77-L95      changed  new SrcResult members rs_grad_g, rsrs_grad_g, hess_g, rs_hess_g (replaces
+//   L82-L100     changed  new SrcResult members rs_grad_g, rsrs_grad_g, hess_g, rs_hess_g (replaces
 //                         the commented-out original line "// EigMatNX<Complex, 3> xs_grad_g,
 //                         ys_grad_g;")  [replaces original L41]
-//   L98-L99      added    resize() also sizes the new members
-//   L101-L102    added    resize() also zeroes the new members
-//   L122-L123    added    documentation of new argument(s) shape_grad_terms, shape_hess_terms
-//   L148-L161    added    documentation of the new shape-derivative terms
-//   L168-L170    changed  signature extended with optional argument(s): shape_grad_terms,
+//   L105-L106    added    resize() also sizes the new members
+//   L110-L111    added    resize() also zeroes the new members
+//   L133-L134    added    documentation of new argument(s) shape_grad_terms, shape_hess_terms
+//   L161-L174    added    documentation of the new shape-derivative terms
+//   L185-L187    changed  signature extended with optional argument(s): shape_grad_terms,
 //                         shape_hess_terms  [replaces original L94]
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -74,6 +76,9 @@ struct SrcResult
     EigRowVec<Complex> g;
     EigMatNX<Complex, 2> rs_g;
     EigMatNX<Complex, 3> grad_g;
+    // +=== CLAUDE CHANGED (begin): 19 lines below replace main @ e0f667c line 41: ================+
+    // |   original L41: // EigMatNX<Complex, 3> xs_grad_g, ys_grad_g;
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
 
     /** @name Shape-derivative terms (only filled when requested). */
     /**@{*/
@@ -93,13 +98,18 @@ struct SrcResult
 
     /**@}*/
 
+    // +=== CLAUDE CHANGED (end) ==================================================================+
     void resize(Index n) {
         g.resize(1, n); rs_g.resize(2, n); grad_g.resize(3, n);
+        // +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ==============================+
         rs_grad_g.resize(6, n); rsrs_grad_g.resize(9, n);
         hess_g.resize(6, n); rs_hess_g.resize(12, n);
+        // +=== CLAUDE ADDED (end) ================================================================+
         g.setZero(); rs_g.setZero(); grad_g.setZero();
+        // +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ==============================+
         rs_grad_g.setZero(); rsrs_grad_g.setZero();
         hess_g.setZero(); rs_hess_g.setZero();
+        // +=== CLAUDE ADDED (end) ================================================================+
         return;
     };
 };
@@ -119,8 +129,10 @@ public:
     * @param[in] r_obs - Observation points in the local coordinate system of `src_tri`.
     * @param[in] g_terms - Whether to compute kernel terms (optional).
     * @param[in] grad_g_terms - Whether to compute kernel gradient terms (optional).
+    // +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ==================================+
     * @param[in] shape_grad_terms - Whether to compute moments of the kernel gradient (optional).
     * @param[in] shape_hess_terms - Whether to compute moments of the kernel Hessian (optional).
+    // +=== CLAUDE ADDED (end) ====================================================================+
     * @return Integration result.
     * @details
     * If `g_terms` is true, the function computes
@@ -145,6 +157,7 @@ public:
     * \f]
     * for the scalar kernel \f$ G(k, \vec{r}, \vec{r}\,') \f$, and for local source
     * triangle coordinates \f$\vec{r}\,' = [x', y']^T\f$.
+    // +=== CLAUDE ADDED (begin): 14 lines, not in main @ e0f667c =================================+
     * If `shape_grad_terms` is true, the function computes the first and second moments of the
     * kernel gradient,
     * \f[
@@ -159,15 +172,20 @@ public:
     * \f]
     * stored in `SrcResult::hess_g` and `SrcResult::rs_hess_g`.
     * These terms are required for shape derivatives of operators and projectors.
+    // +=== CLAUDE ADDED (end) ====================================================================+
     */
     virtual SrcResult integrate(
         const Complex k,
         const Triangle<2>& src_tri,
         ConstEigRef<EigMatNX<Float, 3>> r_obs,
         const bool g_terms = true,
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 94: =============+
+        // |   original L94: const bool grad_g_terms = true
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         const bool grad_g_terms = true,
         const bool shape_grad_terms = false,
         const bool shape_hess_terms = false
+        // +=== CLAUDE CHANGED (end) ==============================================================+
         ) = 0;
 
 

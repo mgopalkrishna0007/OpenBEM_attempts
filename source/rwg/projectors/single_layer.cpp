@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 21 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -16,9 +17,10 @@
 // ADDED / CHANGED LINES
 //                removed  orig L123: closing brace of the namespace moved below the new code (no
 //                         functional change)
-//   L145-L259    added    implementation of VectorHypersingularProj::compute_shape()
+//   L151-L265    added    implementation of VectorHypersingularProj::compute_shape()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -141,7 +143,11 @@ EigMat<Complex> VectorHypersingularProj::compute(
     return result;
 };
 
+// +=== CLAUDE REMOVED: main @ e0f667c line 123 was here: ========================================+
+// |   original L123: }
+// +=== CLAUDE REMOVED (end) ======================================================================+
 
+// +=== CLAUDE ADDED (begin): 115 lines, not in main @ e0f667c ====================================+
 EigMat<Complex> VectorHypersingularProj::compute_shape(
     const Complex k,
     ConstEigRef<EigMatNX<Float, 3>> obs_points,
@@ -257,3 +263,4 @@ EigMat<Complex> VectorHypersingularProj::compute_shape(
 };
 
 }
+// +=== CLAUDE ADDED (end) ========================================================================+

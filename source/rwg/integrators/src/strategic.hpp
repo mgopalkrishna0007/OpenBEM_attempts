@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 18 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -11,11 +12,12 @@
 //   documentation.
 //
 // ADDED / CHANGED LINES
-//   L146-L147    added    documentation of new argument(s) shape_grad_terms, shape_hess_terms
-//   L178-L180    changed  signature extended with optional argument(s): shape_grad_terms,
+//   L149-L150    added    documentation of new argument(s) shape_grad_terms, shape_hess_terms
+//   L185-L187    changed  signature extended with optional argument(s): shape_grad_terms,
 //                         shape_hess_terms  [replaces original L158]
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -143,8 +145,10 @@ public:
     * @param[in] r_obs - Observation points in the local coordinate system of `src_tri`.
     * @param[in] g_terms - Whether to compute kernel terms (optional).
     * @param[in] grad_g_terms - Whether to compute kernel gradient terms (optional).
+    // +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ==================================+
     * @param[in] shape_grad_terms - Whether to compute moments of the kernel gradient (optional).
     * @param[in] shape_hess_terms - Whether to compute moments of the kernel Hessian (optional).
+    // +=== CLAUDE ADDED (end) ====================================================================+
     * @return Integration result.
     * @details
     * If `g_terms` is true, the function computes
@@ -175,9 +179,13 @@ public:
         const Triangle<2>& src_tri,
         ConstEigRef<EigMatNX<Float, 3>> r_obs,
         const bool g_terms = true,
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 158: ============+
+        // |   original L158: const bool grad_g_terms = true
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         const bool grad_g_terms = true,
         const bool shape_grad_terms = false,
         const bool shape_hess_terms = false
+        // +=== CLAUDE CHANGED (end) ==============================================================+
         ) override;
 
 

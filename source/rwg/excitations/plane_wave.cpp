@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 18 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,10 +13,11 @@
 //   with the same quadrature as compute(). Also adds <external/Eigen/Dense> (for cross()).
 //
 // ADDED / CHANGED LINES
-//   L38-L39      added    <external/Eigen/Dense>
-//   L64-L112     added    implementation of RwgPlaneWave::compute_shape()
+//   L41-L42      added    <external/Eigen/Dense>
+//   L69-L117     added    implementation of RwgPlaneWave::compute_shape()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -35,8 +37,10 @@
 
 #include "rwg/excitations/plane_wave.hpp"
 
+// +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ======================================+
 #include <external/Eigen/Dense>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "geometry/primitives/triangle.hpp"
 #include "rwg/function_space.hpp"
@@ -61,6 +65,7 @@ EigMat<Complex> RwgPlaneWave::compute(const Complex k, const Triangle<3>& obs_tr
 };
 
 
+// +=== CLAUDE ADDED (begin): 49 lines, not in main @ e0f667c =====================================+
 EigMat<Complex> RwgPlaneWave::compute_shape(const Complex k, const Triangle<3>& obs_tri)
 {
     QuadratureData<3> qd = tri_quad_->compute(obs_tri);
@@ -110,6 +115,7 @@ EigMat<Complex> RwgPlaneWave::compute_shape(const Complex k, const Triangle<3>& 
 };
 
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 EigMat<Complex> NxRwgPlaneWave::compute(const Complex k, const Triangle<3>& obs_tri)
 {
     Index rhs = 0;

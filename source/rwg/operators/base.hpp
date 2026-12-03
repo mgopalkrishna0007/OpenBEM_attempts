@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 20 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -14,10 +15,11 @@
 //   not a dof-by-dof block, so OperatorAssembler::fill_matrix() cannot handle it.
 //
 // ADDED / CHANGED LINES
-//   L42          added    <stdexcept>
-//   L163-L240    added    class ShapeOperatorBase
+//   L45          added    <stdexcept>
+//   L168-L245    added    class ShapeOperatorBase
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -39,7 +41,9 @@
 #define BEM_RWG_OPS_BASE_H
 
 #include <memory>
+// +=== CLAUDE ADDED (begin): 1 line, not in main @ e0f667c =======================================+
 #include <stdexcept>
+// +=== CLAUDE ADDED (end) ========================================================================+
 
 #include "types.hpp"
 #include "geometry/operations.hpp"
@@ -160,6 +164,7 @@ public:
 
 };
 
+// +=== CLAUDE ADDED (begin): 78 lines, not in main @ e0f667c =====================================+
 /**
 * @brief Base class for shape derivatives of RWG-based BEM operators.
 * @details
@@ -238,6 +243,7 @@ public:
 
 };
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 /**
 * @}
 */

@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): ENTIRE FILE (372 lines) is new, not in main @ e0f667c ===============+
 // ===============================================================================================
 // NEW FILE ON BRANCH develop_gopal (does not exist in the original OpenBEM, commit e0f667c)
 // All lines of this file are new.
@@ -370,3 +371,4 @@ int main(int argc, char** argv)
     return 0;
 
 }
+// +=== CLAUDE ADDED (end of the new file) ========================================================+

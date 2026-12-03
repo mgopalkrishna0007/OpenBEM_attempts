@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 26 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -17,13 +18,14 @@
 //   false). The member is an empty dynamic matrix unless requested, so it costs nothing otherwise.
 //
 // ADDED / CHANGED LINES
-//   L71-L84      added    member ObsResult::grad_g_shape (3 x 60 moments of grad G) with
+//   L74-L87      added    member ObsResult::grad_g_shape (3 x 60 moments of grad G) with
 //                         documentation
-//   L104-L105    added    documentation of new argument(s) shape_terms
-//   L140-L141    changed  signature extended with optional argument(s): shape_terms  [replaces
+//   L109-L110    added    documentation of new argument(s) shape_terms
+//   L149-L150    changed  signature extended with optional argument(s): shape_terms  [replaces
 //                         original L98]
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -68,6 +70,7 @@ struct ObsResult
     EigRowVecN<Complex, 12> rs_g = EigRowVecN<Complex, 12>::Zero();
     EigRowVecN<Complex, 9> grad_g = EigRowVecN<Complex, 9>::Zero();
     EigRowVecN<Complex, 15> rot_grad_g = EigRowVecN<Complex, 15>::Zero();
+    // +=== CLAUDE ADDED (begin): 14 lines, not in main @ e0f667c =================================+
 
     /**
     * @brief Moments of the kernel gradient for shape derivatives (empty unless requested).
@@ -82,6 +85,7 @@ struct ObsResult
     * \f$ (1, x', y', x'^2, x'y', y'^2) \f$, in the local coordinate system of the source triangle.
     */
     EigMat<Complex> grad_g_shape;
+    // +=== CLAUDE ADDED (end) ====================================================================+
 };
 
 
@@ -101,8 +105,10 @@ public:
     * @param[in] rs_g_terms - Whether to compute the vector kernel termss (optional).
     * @param[in] grad_g_terms - Whether to compute the gradient kernel terms (optional).
     * @param[in] rot_grad_g_terms - Whether to compute the rotated gradient kernel terms (optional).
+    // +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ==================================+
     * @param[in] shape_terms - Whether to compute the kernel-gradient moments needed for shape
     * derivatives, `ObsResult::grad_g_shape` (optional).
+    // +=== CLAUDE ADDED (end) ====================================================================+
     * @return Integration result.
     * @details
     * If `g_term` is true, computes
@@ -137,8 +143,12 @@ public:
         const bool g_term = true,
         const bool rs_g_terms = true,
         const bool grad_g_terms = true,
+        // +=== CLAUDE CHANGED (begin): 2 lines below replace main @ e0f667c line 98: =============+
+        // |   original L98: const bool rot_grad_g_terms = true
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         const bool rot_grad_g_terms = true,
         const bool shape_terms = false
+        // +=== CLAUDE CHANGED (end) ==============================================================+
         ) = 0;
 
 

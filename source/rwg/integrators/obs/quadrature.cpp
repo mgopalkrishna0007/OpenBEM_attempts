@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 27 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -13,18 +14,19 @@
 //   way compute_grad_g_terms() builds grad_g.
 //
 // ADDED / CHANGED LINES
-//   L64-L65      changed  signature extended with optional argument(s): shape_terms  [replaces
+//   L69-L70      changed  signature extended with optional argument(s): shape_terms  [replaces
 //                         original L37]
-//   L78          changed  src_grad_g_terms is now also true when shape_terms is requested
+//   L87          changed  src_grad_g_terms is now also true when shape_terms is requested
 //                         [replaces original L50]
-//   L81          changed  source integrator now called with shape_grad_terms = shape_terms
+//   L94          changed  source integrator now called with shape_grad_terms = shape_terms
 //                         [replaces original L53]
-//   L98-L100     added    fills obs_result.grad_g_shape when shape_terms is requested
+//   L113-L115    added    fills obs_result.grad_g_shape when shape_terms is requested
 //                removed  orig L199: closing brace of the namespace moved below the new code (no
 //                         functional change)
-//   L231-L274    added    implementation of ObsQuadrature::compute_grad_g_shape_terms()
+//   L251-L294    added    implementation of ObsQuadrature::compute_grad_g_shape_terms()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -61,8 +63,12 @@ ObsResult ObsQuadrature::integrate(
     const bool g_term,
     const bool rs_g_terms,
     const bool grad_g_terms,
+    // +=== CLAUDE CHANGED (begin): 2 lines below replace main @ e0f667c line 37: =================+
+    // |   original L37: const bool rot_grad_g_terms
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
     const bool rot_grad_g_terms,
     const bool shape_terms
+    // +=== CLAUDE CHANGED (end) ==================================================================+
     )
 {
 
@@ -75,10 +81,18 @@ ObsResult ObsQuadrature::integrate(
     QuadratureData<3> qd = tri_quad_->compute(obs_tri, eval);
 
     bool src_g_terms = g_term || rs_g_terms;
+    // +=== CLAUDE CHANGED (begin): 1 line below replaces main @ e0f667c line 50: ==================+
+    // |   original L50: bool src_grad_g_terms = grad_g_terms || rot_grad_g_terms;
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
     bool src_grad_g_terms = grad_g_terms || rot_grad_g_terms || shape_terms;
+    // +=== CLAUDE CHANGED (end) ==================================================================+
 
     SrcResult src_result = src_integrator_->integrate(
+        // +=== CLAUDE CHANGED (begin): 1 line below replaces main @ e0f667c line 53: ==============+
+        // |   original L53: k, src_tri, qd.points, src_g_terms, src_grad_g_terms
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         k, src_tri, qd.points, src_g_terms, src_grad_g_terms, shape_terms, false
+        // +=== CLAUDE CHANGED (end) ==============================================================+
         );
 
     ObsResult obs_result;
@@ -95,9 +109,11 @@ ObsResult ObsQuadrature::integrate(
     if (rot_grad_g_terms)
         obs_result.rot_grad_g = compute_rot_grad_g_terms(src_result, qd);
 
+    // +=== CLAUDE ADDED (begin): 3 lines, not in main @ e0f667c ==================================+
     if (shape_terms)
         obs_result.grad_g_shape = compute_grad_g_shape_terms(src_result, qd);
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     return obs_result;
 
 };
@@ -227,7 +243,11 @@ EigRowVecN<Complex, 15> ObsQuadrature::compute_rot_grad_g_terms(
 
 };
 
+// +=== CLAUDE REMOVED: main @ e0f667c line 199 was here: ========================================+
+// |   original L199: }
+// +=== CLAUDE REMOVED (end) ======================================================================+
 
+// +=== CLAUDE ADDED (begin): 44 lines, not in main @ e0f667c =====================================+
 EigMat<Complex> ObsQuadrature::compute_grad_g_shape_terms(
     const SrcResult& src_result, const QuadratureData<3>& qd
     )
@@ -272,3 +292,4 @@ EigMat<Complex> ObsQuadrature::compute_grad_g_shape_terms(
 };
 
 }
+// +=== CLAUDE ADDED (end) ========================================================================+

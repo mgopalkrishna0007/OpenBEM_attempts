@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 20 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -14,10 +15,11 @@
 //   TEFIE L operator or its derivative.
 //
 // ADDED / CHANGED LINES
-//   L42          added    <stdexcept>
-//   L98-L115     added    virtual compute_hess() with documentation (default implementation throws)
+//   L45          added    <stdexcept>
+//   L103-L120    added    virtual compute_hess() with documentation (default implementation throws)
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -39,7 +41,9 @@
 #define BEM_KERNEL_BASE_H
 
 #include <cassert>
+// +=== CLAUDE ADDED (begin): 1 line, not in main @ e0f667c =======================================+
 #include <stdexcept>
+// +=== CLAUDE ADDED (end) ========================================================================+
 
 #include "types.hpp"
 #include "constants.hpp"
@@ -95,6 +99,7 @@ public:
         ) const = 0;
 
 
+    // +=== CLAUDE ADDED (begin): 18 lines, not in main @ e0f667c =================================+
     /**
     * @brief Computes the Hessian of the scalar kernel for given observation and source points.
     * @param[in] r_obs - Observer position vector.
@@ -113,6 +118,7 @@ public:
     { throw std::runtime_error("ScalarKernelBase::compute_hess(): Not implemented."); };
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     /**
     * @brief Virtual destructor.
     */

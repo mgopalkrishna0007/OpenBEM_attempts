@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 26 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,18 +13,19 @@
 //   unchanged.
 //
 // ADDED / CHANGED LINES
-//   L59-L61      changed  signature extended with optional argument(s): shape_grad_terms,
+//   L64-L66      changed  signature extended with optional argument(s): shape_grad_terms,
 //                         shape_hess_terms  [replaces original L33]
-//   L88-L90      changed  call to src_line_.integrate() now forwards the shape-derivative flag(s)
+//   L97-L99      changed  call to src_line_.integrate() now forwards the shape-derivative flag(s)
 //                         [replaces original L60]
-//   L93-L95      changed  call to src_sthgf_.integrate() now forwards the shape-derivative flag(s)
+//   L106-L108    changed  call to src_sthgf_.integrate() now forwards the shape-derivative flag(s)
 //                         [replaces original L63]
-//   L98-L100     changed  call to src_shgf_.integrate() now forwards the shape-derivative flag(s)
+//   L115-L117    changed  call to src_shgf_.integrate() now forwards the shape-derivative flag(s)
 //                         [replaces original L66]
-//   L103-L105    changed  call to src_hgf_.integrate() now forwards the shape-derivative flag(s)
+//   L124-L126    changed  call to src_hgf_.integrate() now forwards the shape-derivative flag(s)
 //                         [replaces original L69]
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -56,9 +58,13 @@ SrcResult SrcStrategic::integrate(
     const Triangle<2>& src_tri,
     ConstEigRef<EigMatNX<Float, 3>> r_obs,
     const bool g_terms,
+    // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 33: =================+
+    // |   original L33: const bool grad_g_terms
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
     const bool grad_g_terms,
     const bool shape_grad_terms,
     const bool shape_hess_terms
+    // +=== CLAUDE CHANGED (end) ==================================================================+
     )
 {
 
@@ -85,24 +91,40 @@ SrcResult SrcStrategic::integrate(
     bool singularity_separation = false;
 
     if (line_integration)
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 60: =============+
+        // |   original L60: return src_line_.integrate(k, src_tri, r_obs, g_terms, grad_g_terms);
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         return src_line_.integrate(
             k, src_tri, r_obs, g_terms, grad_g_terms, shape_grad_terms, shape_hess_terms
             );
+        // +=== CLAUDE CHANGED (end) ==============================================================+
 
     else if (singularity_subtraction)
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 63: =============+
+        // |   original L63: return src_sthgf_.integrate(k, src_tri, r_obs, g_terms, grad_g_terms);
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         return src_sthgf_.integrate(
             k, src_tri, r_obs, g_terms, grad_g_terms, shape_grad_terms, shape_hess_terms
             );
+        // +=== CLAUDE CHANGED (end) ==============================================================+
 
     else if (singularity_separation)
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 66: =============+
+        // |   original L66: return src_shgf_.integrate(k, src_tri, r_obs, g_terms, grad_g_terms);
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         return src_shgf_.integrate(
             k, src_tri, r_obs, g_terms, grad_g_terms, shape_grad_terms, shape_hess_terms
             );
+        // +=== CLAUDE CHANGED (end) ==============================================================+
 
     else
+        // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 69: =============+
+        // |   original L69: return src_hgf_.integrate(k, src_tri, r_obs, g_terms, grad_g_terms);
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         return src_hgf_.integrate(
             k, src_tri, r_obs, g_terms, grad_g_terms, shape_grad_terms, shape_hess_terms
             );
+        // +=== CLAUDE CHANGED (end) ==============================================================+
 
 };
 

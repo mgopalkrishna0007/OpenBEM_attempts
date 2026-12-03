@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,9 +13,10 @@
 //   formulas (Kataja & Toivanen 2013, eqs. 24 and 26).
 //
 // ADDED / CHANGED LINES
-//   L508-L604    added    class VectorHypersingularShapeOp
+//   L511-L607    added    class VectorHypersingularShapeOp
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -505,6 +507,7 @@ protected:
 };
 
 
+// +=== CLAUDE ADDED (begin): 97 lines, not in main @ e0f667c =====================================+
 /**
 * @brief Class for computing the shape derivatives of the vector hypersingular operator.
 * @details
@@ -602,6 +605,7 @@ protected:
 };
 
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 /**
 * @brief Class for computing the rotationally-tested vector hypersingular operator.
 * @details

@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 23 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -14,13 +15,14 @@
 //   y^T (dA/dr_v) x for every vertex, without forming any matrix (the adjoint term).
 //
 // ADDED / CHANGED LINES
-//   L43-L44      added    <stdexcept>
+//   L46-L47      added    <stdexcept>
 //                removed  orig L143: closing brace of the namespace moved below the new code (no
 //                         functional change)
-//   L169-L286    added    OperatorAssembler::assemble_shape_derivative() and
+//   L177-L294    added    OperatorAssembler::assemble_shape_derivative() and
 //                         OperatorAssembler::shape_sensitivity()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -40,8 +42,10 @@
 
 #include "rwg/assemblers/operator_assembler.hpp"
 
+// +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ======================================+
 #include <stdexcept>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "matrix/base.hpp"
 #include "rwg/function_space.hpp"
@@ -165,7 +169,11 @@ void OperatorAssembler::fill_matrix(
 
 };
 
+// +=== CLAUDE REMOVED: main @ e0f667c line 143 was here: ========================================+
+// |   original L143: }
+// +=== CLAUDE REMOVED (end) ======================================================================+
 
+// +=== CLAUDE ADDED (begin): 118 lines, not in main @ e0f667c ====================================+
 void OperatorAssembler::assemble_shape_derivative(
     MatrixBase<Complex>& mat,
     const ShapeOperatorBase& op,
@@ -284,3 +292,4 @@ EigMatNX<Complex, 3> OperatorAssembler::shape_sensitivity(
 };
 
 }
+// +=== CLAUDE ADDED (end) ========================================================================+

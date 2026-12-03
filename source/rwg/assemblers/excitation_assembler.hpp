@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 16 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -10,10 +11,11 @@
 //   ExcitationAssembler: declarations of assemble_shape_derivative() and shape_sensitivity().
 //
 // ADDED / CHANGED LINES
-//   L102-L131    added    declaration(s) with documentation: assemble_shape_derivative(),
+//   L105-L134    added    declaration(s) with documentation: assemble_shape_derivative(),
 //                         shape_sensitivity()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -99,6 +101,7 @@ public:
         ) override;
 
 
+    // +=== CLAUDE ADDED (begin): 30 lines, not in main @ e0f667c =================================+
     /**
     * @brief Assembles the shape derivative of the excitation matrix for a given vertex velocity field.
     * @param[out] mat - Matrix to store \f$ \partial_s \mathbf{b} \f$, with the same layout as in `assemble()`.
@@ -129,6 +132,7 @@ public:
         );
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
 protected:
 
     const TriangleMesh<3>& mesh_;

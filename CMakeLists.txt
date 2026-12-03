@@ -1,3 +1,4 @@
+# +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c ======================================+
 # ===============================================================================================
 # CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 # Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -11,10 +12,11 @@
 #   (examples/derivative_L.cpp) to the examples block.
 #
 # ADDED / CHANGED LINES
-#   L248-L251    added    added: add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
-#   L252-L255    added    added: add_executable(derivative_L ${EXAMPLE_DIR}/derivative_L.cpp)
+#   L252-L255    added    added: add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
+#   L256-L259    added    added: add_executable(derivative_L ${EXAMPLE_DIR}/derivative_L.cpp)
 # ===============================================================================================
 
+# +=== CLAUDE ADDED (end) =========================================================================+
 # OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 # This file is part of OpenBEM.
@@ -246,6 +248,7 @@ if (BUILD_EXAMPLES STREQUAL "yes")
     target_include_directories(ex02 PRIVATE ${INC_DIR})
     target_link_libraries(ex02 ${LINK_LIBS})
 
+    # +=== CLAUDE ADDED (begin): 8 lines, not in main @ e0f667c ===================================+
     add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
     target_include_directories(ex04 PRIVATE ${INC_DIR})
     target_link_libraries(ex04 ${LINK_LIBS})
@@ -254,6 +257,7 @@ if (BUILD_EXAMPLES STREQUAL "yes")
     target_include_directories(derivative_L PRIVATE ${INC_DIR})
     target_link_libraries(derivative_L ${LINK_LIBS})
 
+    # +=== CLAUDE ADDED (end) =====================================================================+
 endif ()
 
 

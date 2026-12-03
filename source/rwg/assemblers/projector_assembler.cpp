@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 19 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,11 +13,12 @@
 //   before the existing explicit template instantiations.
 //
 // ADDED / CHANGED LINES
-//   L39-L40      added    <stdexcept>
-//   L119-L205    added    ProjectorAssembler<obs_dim>::assemble_shape_derivative() and
+//   L42-L43      added    <stdexcept>
+//   L124-L210    added    ProjectorAssembler<obs_dim>::assemble_shape_derivative() and
 //                         ::shape_sensitivity()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -36,8 +38,10 @@
 
 #include "rwg/assemblers/projector_assembler.hpp"
 
+// +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ======================================+
 #include <stdexcept>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "geometry/primitives/triangle.hpp"
 #include "geometry/point_cloud.hpp"
@@ -116,6 +120,7 @@ void ProjectorAssembler<obs_dim>::assemble(
 
 };
 
+// +=== CLAUDE ADDED (begin): 87 lines, not in main @ e0f667c =====================================+
 template <uint8_t obs_dim>
 void ProjectorAssembler<obs_dim>::assemble_shape_derivative(
     MatrixBase<Complex>& mat,
@@ -203,6 +208,7 @@ EigMatNX<Complex, 3> ProjectorAssembler<obs_dim>::shape_sensitivity(
 };
 
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 template class ProjectorAssembler<1>;
 template class ProjectorAssembler<3>;
 

@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -10,11 +11,12 @@
 //   ObsStrategic::integrate() signature: optional shape_terms flag, plus its documentation.
 //
 // ADDED / CHANGED LINES
-//   L173         added    documentation of new argument(s) shape_terms
-//   L208-L209    changed  signature extended with optional argument(s): shape_terms  [replaces
+//   L176         added    documentation of new argument(s) shape_terms
+//   L215-L216    changed  signature extended with optional argument(s): shape_terms  [replaces
 //                         original L190]
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -170,7 +172,9 @@ public:
     * @param[in] rs_g_terms - Whether to compute the vector kernel termss (optional).
     * @param[in] grad_g_terms - Whether to compute the gradient kernel terms (optional).
     * @param[in] rot_grad_g_terms - Whether to compute the rotated gradient kernel terms (optional).
+    // +=== CLAUDE ADDED (begin): 1 line, not in main @ e0f667c ===================================+
     * @param[in] shape_terms - Whether to compute the kernel-gradient moments for shape derivatives (optional).
+    // +=== CLAUDE ADDED (end) ====================================================================+
     * @return Integration result.
     * @details
     * If `g_term` is true, computes
@@ -205,8 +209,12 @@ public:
         const bool g_term = true,
         const bool rs_g_terms = true,
         const bool grad_g_terms = true,
+        // +=== CLAUDE CHANGED (begin): 2 lines below replace main @ e0f667c line 190: ============+
+        // |   original L190: const bool rot_grad_g_terms = true
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         const bool rot_grad_g_terms = true,
         const bool shape_terms = false
+        // +=== CLAUDE CHANGED (end) ==============================================================+
         ) override;
 
 

@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -11,10 +12,11 @@
 //   velocity fields for observation and source meshes) and shape_sensitivity().
 //
 // ADDED / CHANGED LINES
-//   L133-L188    added    declaration(s) with documentation: assemble_shape_derivative(),
+//   L136-L191    added    declaration(s) with documentation: assemble_shape_derivative(),
 //                         shape_sensitivity()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -130,6 +132,7 @@ public:
         );
 
 
+    // +=== CLAUDE ADDED (begin): 56 lines, not in main @ e0f667c =================================+
     /**
     * @brief Assembles the shape derivative of an operator matrix for a given vertex velocity field.
     * @param[out] mat - Matrix to store \f$ \partial_s \mathbf{A} \f$ for the deformation
@@ -186,6 +189,7 @@ public:
         );
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     /**
     * @brief Prepares the matrix for assembly (e.g., resizing and preallocation).
     * @param[out] mat - Matrix to store the assembled operator coefficients, with columns corresponding

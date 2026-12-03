@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 19 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -11,12 +12,13 @@
 //   function compute_grad_g_shape_terms().
 //
 // ADDED / CHANGED LINES
-//   L118         added    documentation of new argument(s) shape_terms
-//   L153-L154    changed  signature extended with optional argument(s): shape_terms  [replaces
+//   L121         added    documentation of new argument(s) shape_terms
+//   L160-L161    changed  signature extended with optional argument(s): shape_terms  [replaces
 //                         original L133]
-//   L231-L241    added    declaration(s) with documentation: compute_grad_g_shape_terms()
+//   L240-L250    added    declaration(s) with documentation: compute_grad_g_shape_terms()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -115,7 +117,9 @@ public:
     * @param[in] rs_g_terms - Whether to compute the vector kernel termss (optional).
     * @param[in] grad_g_terms - Whether to compute the gradient kernel terms (optional).
     * @param[in] rot_grad_g_terms - Whether to compute the rotated gradient kernel terms (optional).
+    // +=== CLAUDE ADDED (begin): 1 line, not in main @ e0f667c ===================================+
     * @param[in] shape_terms - Whether to compute the kernel-gradient moments for shape derivatives (optional).
+    // +=== CLAUDE ADDED (end) ====================================================================+
     * @return Integration result.
     * @details
     * If `g_term` is true, computes
@@ -150,8 +154,12 @@ public:
         const bool g_term = true,
         const bool rs_g_terms = true,
         const bool grad_g_terms = true,
+        // +=== CLAUDE CHANGED (begin): 2 lines below replace main @ e0f667c line 133: ============+
+        // |   original L133: const bool rot_grad_g_terms = true
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         const bool rot_grad_g_terms = true,
         const bool shape_terms = false
+        // +=== CLAUDE CHANGED (end) ==============================================================+
         ) override;
 
 
@@ -228,6 +236,7 @@ protected:
         const SrcResult& src_result, const QuadratureData<3>& qd);
 
 
+    // +=== CLAUDE ADDED (begin): 11 lines, not in main @ e0f667c =================================+
     /**
     * @brief Computes the kernel-gradient moments for shape derivatives.
     * @param[in] src_result - Result of the source integration, with shape terms.
@@ -239,6 +248,7 @@ protected:
         );
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     std::shared_ptr<TriangleQuadratureBase<3>> tri_quad_;
     std::shared_ptr<SrcIntegratorBase> src_integrator_;
 

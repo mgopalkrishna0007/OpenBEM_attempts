@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -11,10 +12,11 @@
 //   a projector with respect to the vertex coordinates of the source triangle.
 //
 // ADDED / CHANGED LINES
-//   L38-L39      added    <stdexcept>
-//   L96-L115     added    declaration(s) with documentation: compute_shape()
+//   L41-L42      added    <stdexcept>
+//   L101-L120    added    declaration(s) with documentation: compute_shape()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -35,8 +37,10 @@
 #ifndef BEM_RWG_PROJ_BASE_H
 #define BEM_RWG_PROJ_BASE_H
 
+// +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ======================================+
 #include <stdexcept>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "geometry/operations.hpp"
 #include "geometry/primitives/triangle.hpp"
@@ -93,6 +97,7 @@ public:
     * @param[in] obs_points - Original observation points.
     * @param[in] src_tri - Original source triangle.
     */
+    // +=== CLAUDE ADDED (begin): 20 lines, not in main @ e0f667c =================================+
     /**
     * @brief Computes the shape derivatives of the projector for a given source triangle.
     * @param[in] k - Complex wavenumber.
@@ -113,6 +118,7 @@ public:
     { throw std::runtime_error("ProjectorBase::compute_shape(): Not implemented."); };
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     static void transform_coordinates(
         EigMatNX<Float, 3>& obs_points_local,
         Triangle<2>& src_tri_local,

@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 20 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,12 +13,13 @@
 //   returning wrong values.
 //
 // ADDED / CHANGED LINES
-//   L58-L60      changed  signature extended with optional argument(s): shape_grad_terms,
+//   L63-L65      changed  signature extended with optional argument(s): shape_grad_terms,
 //                         shape_hess_terms  [replaces original L38]
-//   L64-L68      added    throws std::runtime_error if shape-derivative terms are requested (line
+//   L71-L75      added    throws std::runtime_error if shape-derivative terms are requested (line
 //                         integration not extended)
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -55,17 +57,23 @@ SrcResult SrcLineIntegrator::integrate(
     const Triangle<2>& src_tri,
     ConstEigRef<EigMatNX<Float, 3>> r_obs,
     const bool g_terms,
+    // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 38: =================+
+    // |   original L38: const bool grad_g_terms
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
     const bool grad_g_terms,
     const bool shape_grad_terms,
     const bool shape_hess_terms
+    // +=== CLAUDE CHANGED (end) ==================================================================+
     )
 {
 
+    // +=== CLAUDE ADDED (begin): 5 lines, not in main @ e0f667c ==================================+
     if (shape_grad_terms || shape_hess_terms)
         throw std::runtime_error(
             "SrcLineIntegrator::integrate(): Shape-derivative terms are not supported by line integration."
             );
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     EigRowVec<Float> ref_points;
     EigRowVec<Float> ref_weights;
 

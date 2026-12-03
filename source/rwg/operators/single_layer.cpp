@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 48 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -23,29 +24,30 @@
 //   them with the moments. Also adds <external/Eigen/Dense> (for cross()).
 //
 // ADDED / CHANGED LINES
-//   L68-L69      added    <external/Eigen/Dense>
-//   L80-L152     added    anonymous-namespace helpers: PolyObs, PolySrc, lin_obs, lin_src, mul_obs,
+//   L71-L72      added    <external/Eigen/Dense>
+//   L85-L157     added    anonymous-namespace helpers: PolyObs, PolySrc, lin_obs, lin_src, mul_obs,
 //                         mul_src, int_g, barycentric
 //                removed  orig L309: closing brace of the namespace moved below the new code (no
 //                         functional change)
-//   L433-L600    added    implementation of VectorHypersingularShapeOp::compute(),
+//   L443-L610    added    implementation of VectorHypersingularShapeOp::compute(),
 //                         VectorHypersingularShapeOp::assemble()
 //
 // WHERE TO FIND THE KEY PARTS
-//   L433        VectorHypersingularShapeOp::compute() starts
-//   L458        VectorHypersingularShapeOp::assemble() starts
-//   L474        rs_g unpacked into the 4 x 3 moment table used by term (A)
-//   L484        grad_g_shape unpacked into the 10 x 6 tables used by (B) and (C)
-//   L534        moved vertex on the OBSERVATION triangle: term (A)
-//   L537        moved vertex on the OBSERVATION triangle: term (B)
-//   L541        moved vertex on the OBSERVATION triangle: term (C)
-//   L580        moved vertex on the SOURCE triangle: term (A)
-//   L583        moved vertex on the SOURCE triangle: term (B)
-//   L587        moved vertex on the SOURCE triangle: term (C)
-//   L545        dT = dI1 - dI2/k^2 written into the output
-//   L590        dT = dI1 - dI2/k^2 written into the output
+//   L443        VectorHypersingularShapeOp::compute() starts
+//   L468        VectorHypersingularShapeOp::assemble() starts
+//   L484        rs_g unpacked into the 4 x 3 moment table used by term (A)
+//   L494        grad_g_shape unpacked into the 10 x 6 tables used by (B) and (C)
+//   L544        moved vertex on the OBSERVATION triangle: term (A)
+//   L547        moved vertex on the OBSERVATION triangle: term (B)
+//   L551        moved vertex on the OBSERVATION triangle: term (C)
+//   L590        moved vertex on the SOURCE triangle: term (A)
+//   L593        moved vertex on the SOURCE triangle: term (B)
+//   L597        moved vertex on the SOURCE triangle: term (C)
+//   L555        dT = dI1 - dI2/k^2 written into the output
+//   L600        dT = dI1 - dI2/k^2 written into the output
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -65,8 +67,10 @@
 
 #include "rwg/operators/single_layer.hpp"
 
+// +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ======================================+
 #include <external/Eigen/Dense>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "constants.hpp"
 #include "geometry/primitives/triangle.hpp"
@@ -77,6 +81,7 @@
 namespace bem::rwg
 {
 
+// +=== CLAUDE ADDED (begin): 73 lines, not in main @ e0f667c =====================================+
 namespace
 {
 
@@ -150,6 +155,7 @@ void barycentric(const Triangle<3>& tri, const uint8_t a, EigColVecN<Float, 3>& 
 }
 
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 EigMat<Complex> VectorSingleLayerOp::compute(
     const Complex k,
     const Triangle<3>& obs_tri,
@@ -429,7 +435,11 @@ EigMat<Complex> RotVectorHypersingularOp::assemble(
     return result;
 };
 
+// +=== CLAUDE REMOVED: main @ e0f667c line 309 was here: ========================================+
+// |   original L309: }
+// +=== CLAUDE REMOVED (end) ======================================================================+
 
+// +=== CLAUDE ADDED (begin): 168 lines, not in main @ e0f667c ====================================+
 EigMat<Complex> VectorHypersingularShapeOp::compute(
     const Complex k,
     const Triangle<3>& obs_tri,
@@ -598,3 +608,4 @@ EigMat<Complex> VectorHypersingularShapeOp::assemble(
 };
 
 }
+// +=== CLAUDE ADDED (end) ========================================================================+

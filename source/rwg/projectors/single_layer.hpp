@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 20 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,12 +13,13 @@
 //   two existing sub-projectors.
 //
 // ADDED / CHANGED LINES
-//   L240-L241    changed  constructor now also initialises the new member src_integrator_
+//   L245-L246    changed  constructor now also initialises the new member src_integrator_
 //                         [replaces original L220]
-//   L279-L303    added    declaration(s) with documentation: compute_shape()
-//   L308         added    member src_integrator_ (std::shared_ptr<SrcIntegratorBase>)
+//   L286-L310    added    declaration(s) with documentation: compute_shape()
+//   L317         added    member src_integrator_ (std::shared_ptr<SrcIntegratorBase>)
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -237,8 +239,12 @@ public:
     */
     template <typename SrcIntegratorType = SrcStrategic>
     VectorHypersingularProj(const SrcIntegratorType src_integrator = SrcStrategic()):
+        // +=== CLAUDE CHANGED (begin): 2 lines below replace main @ e0f667c line 220: ============+
+        // |   original L220: proj_g_(src_integrator), proj_gradg_(src_integrator) {};
+        // +--- CLAUDE CHANGED: new code follows --------------------------------------------------+
         proj_g_(src_integrator), proj_gradg_(src_integrator),
         src_integrator_(std::make_shared<SrcIntegratorType> (src_integrator)) {};
+        // +=== CLAUDE CHANGED (end) ==============================================================+
 
 
     /**
@@ -276,6 +282,7 @@ public:
         ) override;
 
 
+    // +=== CLAUDE ADDED (begin): 25 lines, not in main @ e0f667c =================================+
     /**
     * @brief Computes the shape derivatives of the vector hypersingular projector.
     * @param[in] k - Complex wavenumber.
@@ -301,11 +308,14 @@ public:
         ) override;
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
 protected:
 
     VectorSingleLayerProj proj_g_;
     GradScalarSingleLayerProj proj_gradg_;
+    // +=== CLAUDE ADDED (begin): 1 line, not in main @ e0f667c ===================================+
     std::shared_ptr<SrcIntegratorBase> src_integrator_;
+    // +=== CLAUDE ADDED (end) ====================================================================+
 
 };
 

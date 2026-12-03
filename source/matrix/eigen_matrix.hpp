@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,9 +13,10 @@
 //   Same structure and error handling as the existing mat_solve().
 //
 // ADDED / CHANGED LINES
-//   L924-L959    added    EigenMatrix::mat_solve_transpose() (reuses the factors of factorize())
+//   L927-L962    added    EigenMatrix::mat_solve_transpose() (reuses the factors of factorize())
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -921,6 +923,7 @@ public:
     };
 
 
+    // +=== CLAUDE ADDED (begin): 36 lines, not in main @ e0f667c =================================+
     /**
     * @brief Solves \f$ \mathbf{M}^T\mathbf{X} = \mathbf{B} \f$ for matrix \f$ \mathbf{X} \f$ with a
     * direct solver, where \f$ \mathbf{M} \f$ is this matrix, and \f$ \mathbf{B} \f$ is a given
@@ -957,6 +960,7 @@ public:
     };
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     /**
     * @brief Solves \f$ \mathbf{M}\mathbf{X} = \mathbf{B} \f$ for matrix \f$ \mathbf{X} \f$ with the
     * GMRES iterative solver, where \f$ \mathbf{M} \f$ is this matrix, and \f$ \mathbf{B} \f$ is a given

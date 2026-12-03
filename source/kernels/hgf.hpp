@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -12,9 +13,10 @@
 //   not (Hessian moments are only requested for observation points away from the source triangle).
 //
 // ADDED / CHANGED LINES
-//   L100-L120    added    declaration(s) with documentation: compute_hess()
+//   L103-L123    added    declaration(s) with documentation: compute_hess()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -97,6 +99,7 @@ public:
         const Complex k
         ) const override;
 
+    // +=== CLAUDE ADDED (begin): 21 lines, not in main @ e0f667c =================================+
 
     /**
     * @brief Computes the Hessian of the kernel for given observation and source points.
@@ -118,6 +121,7 @@ public:
         const Complex k
         ) const override;
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
 };
 
 

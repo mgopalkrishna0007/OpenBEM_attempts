@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 20 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -11,13 +12,14 @@
 //   counterparts of the OperatorAssembler functions, using ExcitationBase::compute_shape().
 //
 // ADDED / CHANGED LINES
-//   L40-L41      added    <stdexcept>
+//   L43-L44      added    <stdexcept>
 //                removed  orig L90: closing brace of the namespace moved below the new code (no
 //                         functional change)
-//   L113-L197    added    ExcitationAssembler::assemble_shape_derivative() and
+//   L121-L205    added    ExcitationAssembler::assemble_shape_derivative() and
 //                         ExcitationAssembler::shape_sensitivity()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -37,8 +39,10 @@
 
 #include "rwg/assemblers/excitation_assembler.hpp"
 
+// +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ======================================+
 #include <stdexcept>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "geometry/mesh/triangle_mesh.hpp"
 #include "geometry/primitives/triangle.hpp"
@@ -109,7 +113,11 @@ void ExcitationAssembler::assemble(
 
 };
 
+// +=== CLAUDE REMOVED: main @ e0f667c line 90 was here: =========================================+
+// |   original L90: }
+// +=== CLAUDE REMOVED (end) ======================================================================+
 
+// +=== CLAUDE ADDED (begin): 85 lines, not in main @ e0f667c =====================================+
 void ExcitationAssembler::assemble_shape_derivative(
     MatrixBase<Complex>& mat,
     ExcitationBase& exc,
@@ -195,3 +203,4 @@ EigMatNX<Complex, 3> ExcitationAssembler::shape_sensitivity(
 };
 
 }
+// +=== CLAUDE ADDED (end) ========================================================================+

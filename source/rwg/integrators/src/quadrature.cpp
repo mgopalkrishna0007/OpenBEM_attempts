@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 22 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -14,12 +15,13 @@
 //   that complement the closed-form singular parts.
 //
 // ADDED / CHANGED LINES
-//   L54-L56      changed  signature extended with optional argument(s): shape_grad_terms,
+//   L59-L61      changed  signature extended with optional argument(s): shape_grad_terms,
 //                         shape_hess_terms  [replaces original L32]
-//   L104-L143    added    quadrature of the new moments: rs_grad_g, rsrs_grad_g (kernel
+//   L111-L150    added    quadrature of the new moments: rs_grad_g, rsrs_grad_g (kernel
 //                         compute_grad) and hess_g, rs_hess_g (kernel compute_hess)
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -51,9 +53,13 @@ SrcResult SrcQuadrature::integrate(
     const Triangle<2>& src_tri,
     ConstEigRef<EigMatNX<Float, 3>> r_obs,
     const bool g_terms,
+    // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 32: =================+
+    // |   original L32: const bool grad_g_terms
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
     const bool grad_g_terms,
     const bool shape_grad_terms,
     const bool shape_hess_terms
+    // +=== CLAUDE CHANGED (end) ==================================================================+
     )
 {
 
@@ -101,6 +107,7 @@ SrcResult SrcQuadrature::integrate(
         }
     }
 
+    // +=== CLAUDE ADDED (begin): 40 lines, not in main @ e0f667c =================================+
     if (shape_grad_terms || shape_hess_terms)
     {
         // Quadrature weights multiplied by the source-coordinate monomials x', y', x'^2, x'y', y'^2
@@ -141,6 +148,7 @@ SrcResult SrcQuadrature::integrate(
         }
     }
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     return result;
 
 };

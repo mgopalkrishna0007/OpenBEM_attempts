@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 19 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -13,10 +14,11 @@
 //   solve. Not needed for the derivative of the L operator itself.
 //
 // ADDED / CHANGED LINES
-//   L381-L392    added    virtual mat_solve_transpose() with documentation (default implementation
+//   L384-L395    added    virtual mat_solve_transpose() with documentation (default implementation
 //                         throws)
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -378,6 +380,7 @@ public:
     { throw std::runtime_error("MatrixBase::mat_solve(): Not implemented."); };
 
 
+    // +=== CLAUDE ADDED (begin): 12 lines, not in main @ e0f667c =================================+
     /**
     * @brief Solves \f$ \mathbf{M}^T\mathbf{X} = \mathbf{B} \f$ for matrix \f$ \mathbf{X} \f$ with a
     * direct solver, where \f$ \mathbf{M} \f$ is this matrix, and \f$ \mathbf{B} \f$ is a given
@@ -390,6 +393,7 @@ public:
     { throw std::runtime_error("MatrixBase::mat_solve_transpose(): Not implemented."); };
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     /**
     * @brief Sets the matrix to identity (ones along the diagonal, zeros elsewhere).
     */

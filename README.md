@@ -1,3 +1,4 @@
+<!-- +== CLAUDE ADDED (begin): 16 lines, not in main @ e0f667c ================================+ -->
 <!--
     CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
     Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -10,10 +11,11 @@
       Adds one bullet to "Features currently available" for the analytical TEFIE shape derivatives.
 
     ADDED / CHANGED LINES
-      L77-L80      added    added: - Analytical shape derivatives of the TEFIE system matrix, plane
+      L80-L83      added    added: - Analytical shape derivatives of the TEFIE system matrix, plane
                             wave
 -->
 
+<!-- +== CLAUDE ADDED (end) ===================================================================+ -->
 # OpenBEM
 
 OpenBEM is an open-source framework for electromagnetic simulation
@@ -74,10 +76,12 @@ Citing OpenBEM: [![DOI](https://zenodo.org/badge/1060257425.svg)](https://doi.or
   pairs for which to compute integrals, to enable compatibility with
   mesh distribution and acceleration algorithms.
 
+<!-- +== CLAUDE ADDED (begin): 4 lines, not in main @ e0f667c =================================+ -->
 - Analytical shape derivatives of the TEFIE system matrix, plane wave
   excitation, and field projectors, for adjoint-based shape sensitivity
   analysis and optimization [[Kataja, Toivanen, 2013]](https://doi.org/10.1016/j.enganabound.2013.05.006).
 
+<!-- +== CLAUDE ADDED (end) ===================================================================+ -->
 ### Features coming "soon"
 
 - A built-in standard acceleration algorithm (Q3-Q4 2026).

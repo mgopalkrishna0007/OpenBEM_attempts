@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -11,10 +12,11 @@
 //   of the tested excitation of one triangle with respect to its vertex coordinates.
 //
 // ADDED / CHANGED LINES
-//   L38-L39      added    <stdexcept>
-//   L96-L114     added    declaration(s) with documentation: compute_shape()
+//   L41-L42      added    <stdexcept>
+//   L101-L119    added    declaration(s) with documentation: compute_shape()
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -35,8 +37,10 @@
 #ifndef BEM_RWG_EXC_BASE_H
 #define BEM_RWG_EXC_BASE_H
 
+// +=== CLAUDE ADDED (begin): 2 lines, not in main @ e0f667c ======================================+
 #include <stdexcept>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "rwg/function_space.hpp"
 
@@ -93,6 +97,7 @@ public:
     virtual Index num_excitations() const = 0;
 
 
+    // +=== CLAUDE ADDED (begin): 19 lines, not in main @ e0f667c =================================+
     /**
     * @brief Computes the shape derivatives of the tested excitation for a given observation triangle.
     * @param[in] k - Complex wavenumber.
@@ -112,6 +117,7 @@ public:
     { throw std::runtime_error("ExcitationBase::compute_shape(): Not implemented."); };
 
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     /**
     * @brief Virtual destructor.
     */

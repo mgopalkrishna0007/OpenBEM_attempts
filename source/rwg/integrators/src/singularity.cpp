@@ -1,3 +1,4 @@
+// +=== CLAUDE ADDED (begin): 52 lines, not in main @ e0f667c =====================================+
 // ===============================================================================================
 // CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 // Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -30,26 +31,27 @@
 //   as the original int grad G).
 //
 // ADDED / CHANGED LINES
-//   L72-L74      added    <cmath>, <stdexcept>
-//   L89-L91      changed  signature extended with optional argument(s): shape_grad_terms,
+//   L75-L77      added    <cmath>, <stdexcept>
+//   L96-L98      changed  signature extended with optional argument(s): shape_grad_terms,
 //                         shape_hess_terms  [replaces original L34]
-//   L94-L99      added    throws std::runtime_error if Hessian shape terms are requested
-//   L101-L103    changed  remainder quadrature src_quad_.integrate() now also computes the shape
+//   L103-L108    added    throws std::runtime_error if Hessian shape terms are requested
+//   L114-L116    changed  remainder quadrature src_quad_.integrate() now also computes the shape
 //                         moments  [replaces original L38]
-//   L110-L116    added    adds the closed-form singular part (integrate_singular_shape) to the
+//   L125-L131    added    adds the closed-form singular part (integrate_singular_shape) to the
 //                         remainder moments
 //                removed  orig L178: closing brace of the namespace moved below the new code (no
 //                         functional change)
-//   L251-L414    added    SrcSingularity::integrate_singular_shape(): closed-form singular parts of
+//   L271-L434    added    SrcSingularity::integrate_singular_shape(): closed-form singular parts of
 //                         the grad G moments
 //
 // WHERE TO FIND THE KEY PARTS
-//   L310        edge loop: line integrals int dl/R ... int R^3
-//   L343        area integrals from the divergence theorem
-//   L353        third moments int p p p /R and int p p p /R^3
-//   L367        weighted integrals for w = w0 + w1.p + p^T W2 p
+//   L330        edge loop: line integrals int dl/R ... int R^3
+//   L363        area integrals from the divergence theorem
+//   L373        third moments int p p p /R and int p p p /R^3
+//   L387        weighted integrals for w = w0 + w1.p + p^T W2 p
 // ===============================================================================================
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 // OpenBEM - Copyright (C) 2026 Shashwat Sharma
 
 // This file is part of OpenBEM.
@@ -69,9 +71,11 @@
 
 #include "rwg/integrators/src/singularity.hpp"
 
+// +=== CLAUDE ADDED (begin): 3 lines, not in main @ e0f667c ======================================+
 #include <cmath>
 #include <stdexcept>
 
+// +=== CLAUDE ADDED (end) ========================================================================+
 #include "types.hpp"
 #include "constants.hpp"
 #include "geometry/primitives/edge.hpp"
@@ -86,27 +90,38 @@ SrcResult SrcSingularity::integrate(
     const Triangle<2>& src_tri,
     ConstEigRef<EigMatNX<Float, 3>> r_obs,
     const bool g_terms,
+    // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 34: =================+
+    // |   original L34: const bool grad_g_terms
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
     const bool grad_g_terms,
     const bool shape_grad_terms,
     const bool shape_hess_terms
+    // +=== CLAUDE CHANGED (end) ==================================================================+
     )
 {
+    // +=== CLAUDE ADDED (begin): 6 lines, not in main @ e0f667c ==================================+
     if (shape_hess_terms)
         throw std::runtime_error(
             "SrcSingularity::integrate(): Hessian shape terms are only supported for observation "
             "points away from the source triangle."
             );
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     SrcResult result_singular = integrate_singular(k, src_tri, r_obs, g_terms, grad_g_terms);
+    // +=== CLAUDE CHANGED (begin): 3 lines below replace main @ e0f667c line 38: =================+
+    // |   original L38: SrcResult result_nonsingular = src_quad_.integrate(k, src_tri, r_obs, g_terms, grad_g_terms);
+    // +--- CLAUDE CHANGED: new code follows ------------------------------------------------------+
     SrcResult result_nonsingular = src_quad_.integrate(
         k, src_tri, r_obs, g_terms, grad_g_terms, shape_grad_terms, false
         );
+    // +=== CLAUDE CHANGED (end) ==================================================================+
 
     SrcResult result;
     result.g = result_singular.g + result_nonsingular.g;
     result.rs_g = result_singular.rs_g + result_nonsingular.rs_g;
     result.grad_g = result_singular.grad_g + result_nonsingular.grad_g;
 
+    // +=== CLAUDE ADDED (begin): 7 lines, not in main @ e0f667c ==================================+
     if (shape_grad_terms)
     {
         integrate_singular_shape(k, src_tri, r_obs, result.rs_grad_g, result.rsrs_grad_g);
@@ -114,6 +129,7 @@ SrcResult SrcSingularity::integrate(
         result.rsrs_grad_g += result_nonsingular.rsrs_grad_g;
     }
 
+    // +=== CLAUDE ADDED (end) ====================================================================+
     return result;
 };
 
@@ -247,7 +263,11 @@ SrcResult SrcSingularity::integrate_singular(
 
 };
 
+// +=== CLAUDE REMOVED: main @ e0f667c line 178 was here: ========================================+
+// |   original L178: }
+// +=== CLAUDE REMOVED (end) ======================================================================+
 
+// +=== CLAUDE ADDED (begin): 164 lines, not in main @ e0f667c ====================================+
 void SrcSingularity::integrate_singular_shape(
     const Complex k,
     const Triangle<2>& src_tri,
@@ -412,3 +432,4 @@ void SrcSingularity::integrate_singular_shape(
 };
 
 }
+// +=== CLAUDE ADDED (end) ========================================================================+

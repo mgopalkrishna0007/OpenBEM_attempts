@@ -1,3 +1,4 @@
+<!-- +== CLAUDE ADDED (begin): 15 lines, not in main @ e0f667c ================================+ -->
 <!--
     CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
     Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -10,11 +11,13 @@
       Adds an [Unreleased] section listing the shape-derivative additions.
 
     ADDED / CHANGED LINES
-      L18-L35      added    added: ## [Unreleased]
+      L21-L38      added    added: ## [Unreleased]
 -->
 
+<!-- +== CLAUDE ADDED (end) ===================================================================+ -->
 # Changes
 
+<!-- +== CLAUDE ADDED (begin): 18 lines, not in main @ e0f667c ================================+ -->
 ## [Unreleased]
 
 ### Added
@@ -33,6 +36,7 @@
 
 - `SrcIntegratorBase::integrate()` and `ObsIntegratorBase::integrate()` take optional flags for the shape-derivative terms; existing calls are unaffected.
 
+<!-- +== CLAUDE ADDED (end) ===================================================================+ -->
 ## [1.1.0] - July 11, 2026
 
 ### Added
