@@ -7,10 +7,12 @@
 # "removed" = original line no longer at that place. All other lines are original.
 #
 # DESCRIPTION
-#   Adds the executable target ex04 (examples/ex04_efie_adjoint.cpp) to the examples block.
+#   Adds the executable targets ex04 (examples/ex04_efie_adjoint.cpp) and derivative_L
+#   (examples/derivative_L.cpp) to the examples block.
 #
 # ADDED / CHANGED LINES
-#   L247-L250    added    added: add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
+#   L248-L251    added    added: add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
+#   L252-L255    added    added: add_executable(derivative_L ${EXAMPLE_DIR}/derivative_L.cpp)
 # ===============================================================================================
 
 # OpenBEM - Copyright (C) 2026 Shashwat Sharma
@@ -247,6 +249,10 @@ if (BUILD_EXAMPLES STREQUAL "yes")
     add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
     target_include_directories(ex04 PRIVATE ${INC_DIR})
     target_link_libraries(ex04 ${LINK_LIBS})
+
+    add_executable(derivative_L ${EXAMPLE_DIR}/derivative_L.cpp)
+    target_include_directories(derivative_L PRIVATE ${INC_DIR})
+    target_link_libraries(derivative_L ${LINK_LIBS})
 
 endif ()
 
