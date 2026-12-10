@@ -1,4 +1,4 @@
-# +=== CLAUDE ADDED (begin): 17 lines, not in main @ e0f667c ======================================+
+# +=== CLAUDE ADDED (begin): 19 lines, not in main @ e0f667c ======================================+
 # ===============================================================================================
 # CHANGES ON BRANCH develop_gopal (relative to the original OpenBEM, commit e0f667c)
 # Purpose: analytical shape derivatives of the T-EFIE (Kataja & Toivanen, Eng. Anal.
@@ -8,12 +8,14 @@
 # "removed" = original line no longer at that place. All other lines are original.
 #
 # DESCRIPTION
-#   Adds the executable targets ex04 (examples/ex04_efie_adjoint.cpp) and derivative_L
-#   (examples/derivative_L.cpp) to the examples block.
+#   Adds the executable targets ex04 (examples/ex04_efie_adjoint.cpp), derivative_L
+#   (examples/derivative_L.cpp) and derivative_L_new (examples/derivative_L_new.cpp) to the
+#   examples block.
 #
 # ADDED / CHANGED LINES
-#   L252-L255    added    added: add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
-#   L256-L259    added    added: add_executable(derivative_L ${EXAMPLE_DIR}/derivative_L.cpp)
+#   L254-L257    added    added: add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
+#   L258-L261    added    added: add_executable(derivative_L ${EXAMPLE_DIR}/derivative_L.cpp)
+#   L262-L265    added    added: add_executable(derivative_L_new ${EXAMPLE_DIR}/derivative_L_new.cpp)
 # ===============================================================================================
 
 # +=== CLAUDE ADDED (end) =========================================================================+
@@ -248,7 +250,7 @@ if (BUILD_EXAMPLES STREQUAL "yes")
     target_include_directories(ex02 PRIVATE ${INC_DIR})
     target_link_libraries(ex02 ${LINK_LIBS})
 
-    # +=== CLAUDE ADDED (begin): 8 lines, not in main @ e0f667c ===================================+
+    # +=== CLAUDE ADDED (begin): 12 lines, not in main @ e0f667c ===================================+
     add_executable(ex04 ${EXAMPLE_DIR}/ex04_efie_adjoint.cpp)
     target_include_directories(ex04 PRIVATE ${INC_DIR})
     target_link_libraries(ex04 ${LINK_LIBS})
@@ -256,6 +258,10 @@ if (BUILD_EXAMPLES STREQUAL "yes")
     add_executable(derivative_L ${EXAMPLE_DIR}/derivative_L.cpp)
     target_include_directories(derivative_L PRIVATE ${INC_DIR})
     target_link_libraries(derivative_L ${LINK_LIBS})
+
+    add_executable(derivative_L_new ${EXAMPLE_DIR}/derivative_L_new.cpp)
+    target_include_directories(derivative_L_new PRIVATE ${INC_DIR})
+    target_link_libraries(derivative_L_new ${LINK_LIBS})
 
     # +=== CLAUDE ADDED (end) =====================================================================+
 endif ()
