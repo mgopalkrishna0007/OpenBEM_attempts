@@ -1,0 +1,1 @@
+/usr/bin/c++   -fopenmp -O3 -DNDEBUG   CMakeFiles/ex01.dir/examples/ex01_start_here.cpp.o  -o ex01  -Wl,-rpath,/home/emgeekayy/OpenBEM_attempts/build_new libopenbem.so /usr/lib/gcc/x86_64-linux-gnu/9/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.so 

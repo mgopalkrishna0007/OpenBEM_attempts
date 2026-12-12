@@ -154,12 +154,12 @@ void print_block(const std::string& name, const EigMat<Complex>& M, const std::v
     }
 }
 
-
+// program sort of starts execution from here like python 
 int main(int argc, char** argv)
 {
     std::size_t path_pos = std::string(__FILE__).find_last_of("/");
     std::string path = std::string(__FILE__).substr(0, path_pos) + "/";
-
+// reading the sphere mesh here 
     Structure<TriangleMesh<3>> structure;
     MeshTransfer::read_gmsh_v2(structure, path + "msh/sphere.msh");
     const TriangleMesh<3>& mesh = structure.mesh();
@@ -190,7 +190,7 @@ int main(int argc, char** argv)
         if (std::find(verts.begin(), verts.end(), v) == verts.end())
             verts.push_back(v);
     }
-
+// some prints to add here 
     std::cout << "Sphere of example 1: " << mesh.num_verts() << " vertices, " << mesh.num_elems()
               << " triangles; f = " << f << " Hz, k = " << k.real() << " rad/m" << std::endl;
     std::cout << "Pair (T_q, T_p) = (T" << q << ", T" << p << "):  T_q vertices ("

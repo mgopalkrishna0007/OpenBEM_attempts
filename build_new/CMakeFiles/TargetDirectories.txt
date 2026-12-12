@@ -1,0 +1,8 @@
+/home/emgeekayy/OpenBEM_attempts/build_new/CMakeFiles/rebuild_cache.dir
+/home/emgeekayy/OpenBEM_attempts/build_new/CMakeFiles/edit_cache.dir
+/home/emgeekayy/OpenBEM_attempts/build_new/CMakeFiles/derivative_L_new.dir
+/home/emgeekayy/OpenBEM_attempts/build_new/CMakeFiles/derivative_L.dir
+/home/emgeekayy/OpenBEM_attempts/build_new/CMakeFiles/ex04.dir
+/home/emgeekayy/OpenBEM_attempts/build_new/CMakeFiles/ex02.dir
+/home/emgeekayy/OpenBEM_attempts/build_new/CMakeFiles/ex01.dir
+/home/emgeekayy/OpenBEM_attempts/build_new/CMakeFiles/openbem.dir

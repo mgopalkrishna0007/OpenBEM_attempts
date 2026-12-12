@@ -1,0 +1,1 @@
+/usr/bin/c++   -fopenmp -O3 -DNDEBUG   CMakeFiles/ex04.dir/examples/ex04_efie_adjoint.cpp.o  -o ex04  -Wl,-rpath,/home/emgeekayy/OpenBEM_attempts/build_new libopenbem.so /usr/lib/gcc/x86_64-linux-gnu/9/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.so 

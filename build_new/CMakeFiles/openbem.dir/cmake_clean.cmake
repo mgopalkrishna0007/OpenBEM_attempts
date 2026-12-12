@@ -1,0 +1,42 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/openbem.dir/source/geometry/mesh/mesh_transfer.cpp.o"
+  "CMakeFiles/openbem.dir/source/geometry/mesh/triangle_mesh.cpp.o"
+  "CMakeFiles/openbem.dir/source/geometry/operations.cpp.o"
+  "CMakeFiles/openbem.dir/source/geometry/point_cloud.cpp.o"
+  "CMakeFiles/openbem.dir/source/geometry/primitives/edge.cpp.o"
+  "CMakeFiles/openbem.dir/source/geometry/primitives/triangle.cpp.o"
+  "CMakeFiles/openbem.dir/source/kernels/hgf.cpp.o"
+  "CMakeFiles/openbem.dir/source/quadrature/line/gauss.cpp.o"
+  "CMakeFiles/openbem.dir/source/quadrature/line/iterative_gauss.cpp.o"
+  "CMakeFiles/openbem.dir/source/quadrature/line/iterative_trapz.cpp.o"
+  "CMakeFiles/openbem.dir/source/quadrature/line/trapz.cpp.o"
+  "CMakeFiles/openbem.dir/source/quadrature/triangle/adaptive.cpp.o"
+  "CMakeFiles/openbem.dir/source/quadrature/triangle/gauss.cpp.o"
+  "CMakeFiles/openbem.dir/source/quadrature/triangle/iterative_gauss.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/assemblers/block_assembler.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/assemblers/excitation_assembler.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/assemblers/indexing.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/assemblers/operator_assembler.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/assemblers/projector_assembler.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/excitations/inf_gap.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/excitations/plane_wave.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/function_space.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/integrators/obs/quadrature.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/integrators/obs/strategic.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/integrators/src/line.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/integrators/src/quadrature.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/integrators/src/singularity.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/integrators/src/strategic.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/operators/double_layer.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/operators/gram.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/operators/single_layer.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/projectors/double_layer.cpp.o"
+  "CMakeFiles/openbem.dir/source/rwg/projectors/single_layer.cpp.o"
+  "libopenbem.pdb"
+  "libopenbem.so"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/openbem.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

@@ -1,0 +1,1 @@
+/usr/bin/c++   -fopenmp -O3 -DNDEBUG   CMakeFiles/derivative_L_new.dir/examples/derivative_L_new.cpp.o  -o derivative_L_new  -Wl,-rpath,/home/emgeekayy/OpenBEM_attempts/build_new libopenbem.so /usr/lib/gcc/x86_64-linux-gnu/9/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.so 
